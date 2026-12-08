@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Sentinel — Anton Tolkunov</title>
+  <meta name="description" content="Sentinel is a concept prototype: one leaked LinkedIn account, a plan sorted by confidence, and a person who still decides what the agent may touch.">
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Cabinet Grotesk', 'Helvetica Neue', sans-serif;
+      --font-body:    'Satoshi', 'Inter', sans-serif;
+      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+      --text-3xl:  clamp(2.5rem,   1.5rem  + 3.5vw,  4.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+      --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+      --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+      --space-16: 4rem;   --space-20: 5rem;
+      --radius-sm: 0.25rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem;
+      --content-narrow: 720px;
+      --content-default: 1000px;
+      --content-wide: 1280px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    :root, [data-theme="light"] {
+      --color-bg: #f5f4f0;
+      --color-surface: #fafaf8;
+      --color-surface-2: #ffffff;
+      --color-border: rgba(0,0,0,0.08);
+      --color-divider: rgba(0,0,0,0.05);
+      --color-text: #1a1917;
+      --color-text-muted: #6b6a67;
+      --color-text-faint: #c0bdb8;
+      --color-accent: #7a5c38;
+    }
+    [data-theme="dark"] {
+      --color-bg: #0f0e0d;
+      --color-surface: #161513;
+      --color-surface-2: #1d1b19;
+      --color-border: rgba(255,255,255,0.07);
+      --color-divider: rgba(255,255,255,0.05);
+      --color-text: #e8e4dc;
+      --color-text-muted: #7a7873;
+      --color-text-faint: #3d3b38;
+      --color-accent: #c8b89a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: rgba(200,184,154,0.2); }
+    :focus-visible { outline: 1.5px solid var(--color-accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,14,13,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    [data-theme="light"] .site-header { background: rgba(245,244,240,0.88); }
+    .nav-inner {
+      max-width: var(--content-wide);
+      margin-inline: auto;
+      padding: var(--space-4) var(--space-8);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 700; }
+    .nav-right { display: flex; align-items: center; gap: var(--space-6); }
+    .nav-right a { font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); }
+    .nav-right a:hover { color: var(--color-text); }
+    .theme-toggle {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-md);
+      color: var(--color-text-muted);
+    }
+    .theme-toggle:hover { color: var(--color-text); background: var(--color-surface-2); }
+
+    .case-hero {
+      max-width: var(--content-wide);
+      margin-inline: auto;
+      padding: var(--space-16) var(--space-8) var(--space-12);
+    }
+    .case-back {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted);
+      margin-bottom: var(--space-10);
+    }
+    .case-back:hover { color: var(--color-text); }
+    .case-meta-tags { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6); }
+    .case-tag {
+      font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--color-accent);
+      background: rgba(200,184,154,0.08);
+      border: 1px solid rgba(200,184,154,0.15);
+      padding: var(--space-1) var(--space-3);
+      border-radius: 9999px;
+    }
+    [data-theme="light"] .case-tag { background: rgba(122,92,56,0.06); border-color: rgba(122,92,56,0.15); }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      max-width: 16ch;
+      margin-bottom: var(--space-6);
+    }
+    .case-subtitle { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 54ch; line-height: 1.55; }
+
+    .case-details { max-width: var(--content-wide); margin-inline: auto; padding: 0 var(--space-8) var(--space-16); }
+    .details-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4);
+      padding: var(--space-6) 0;
+      border-top: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .detail-label {
+      font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-1);
+    }
+    .detail-value { font-size: var(--text-sm); font-weight: 500; }
+
+    .case-content { max-width: var(--content-narrow); margin-inline: auto; padding: 0 var(--space-8); }
+    .case-wide { max-width: var(--content-default); margin-inline: auto; padding: 0 var(--space-8); }
+    .case-section { margin-bottom: var(--space-16); }
+    .case-section-label {
+      font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-text-muted); margin-bottom: var(--space-6);
+      display: flex; align-items: center; gap: var(--space-3);
+    }
+    .case-section-label::before { content: ''; width: 24px; height: 1px; background: var(--color-text-faint); }
+    .case-section h2 {
+      font-family: var(--font-display); font-size: var(--text-xl); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: var(--space-6); line-height: 1.15;
+    }
+    .case-section p { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; margin-bottom: var(--space-5); }
+    .case-section p:last-child { margin-bottom: 0; }
+    .case-section strong { color: var(--color-text); font-weight: 600; }
+    .pull-quote {
+      border-left: 2px solid var(--color-accent);
+      padding: var(--space-4) var(--space-6);
+      margin: var(--space-8) 0;
+      background: rgba(200,184,154,0.04);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .pull-quote p { font-size: var(--text-lg) !important; font-style: italic; color: var(--color-text) !important; line-height: 1.55 !important; margin: 0 !important; }
+
+    .split { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-top: var(--space-6); }
+    .split-row { display: grid; grid-template-columns: 7rem 1fr 1fr; background: var(--color-bg); }
+    .split-row p { padding: var(--space-4); font-size: var(--text-sm); line-height: 1.5; margin: 0; }
+    .split-k { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .phones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10) var(--space-6); margin: var(--space-8) 0 var(--space-16); }
+    .phone { width: min(100%, 300px); margin-inline: auto; position: relative; }
+    .phone-side-l, .phone-side-r { position: absolute; width: 3px; background: #1c1c1c; }
+    .phone-side-l { left: -3px; border-radius: 2px 0 0 2px; }
+    .phone-side-r { right: -3px; border-radius: 0 2px 2px 0; }
+    .phone-body {
+      background: #1c1c1c;
+      border-radius: 2.4rem;
+      padding: 12px 10px 10px;
+      box-shadow: 0 22px 48px rgba(28,28,28,0.16);
+    }
+    .phone-island { width: 88px; height: 16px; border-radius: 999px; background: #000; margin: 0 auto 8px; }
+    .phone-screen { border-radius: 1.6rem; overflow: hidden; background: #faf9f7; aspect-ratio: 844 / 1732; }
+    .phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .phone-bar { width: 96px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); margin: 8px auto 0; }
+    .phone-cap { margin-top: var(--space-4); }
+    .phone-cap strong { display: block; font-size: var(--text-sm); margin-bottom: var(--space-1); }
+    .phone-cap span { display: block; font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+
+    .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
+    .refs figure { display: flex; flex-direction: column; gap: var(--space-3); }
+    .refs img { width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-2); }
+    .refs figcaption { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+
+    .notes { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-top: var(--space-6); }
+    .notes article { background: var(--color-bg); padding: var(--space-5); }
+    .notes h3 { font-size: var(--text-sm); margin-bottom: var(--space-2); }
+    .notes p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-top: var(--space-6); }
+    .two div { background: var(--color-bg); padding: var(--space-5); }
+    .two h3 { font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+    .two li { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin-left: 1rem; margin-bottom: var(--space-2); }
+
+    .next-project { background: var(--color-surface); border-top: 1px solid var(--color-border); padding: var(--space-16) var(--space-8); margin-top: var(--space-16); }
+    .next-project-inner { max-width: var(--content-default); margin-inline: auto; text-align: center; }
+    .next-label { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-4); }
+    .next-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.03em; }
+    .next-title:hover { color: var(--color-accent); }
+
+    .site-footer {
+      padding: var(--space-8); max-width: var(--content-wide); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+    }
+    .footer-copy, .footer-links a { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .footer-links { display: flex; gap: var(--space-6); }
+    .footer-links a:hover { color: var(--color-text); }
+
+    @media (max-width: 800px) {
+      .nav-inner, .case-hero, .case-details, .case-content, .case-wide, .site-footer { padding-left: var(--space-4); padding-right: var(--space-4); }
+      .case-hero { padding-top: var(--space-10); }
+      .details-grid, .split-row, .phones, .refs, .two { grid-template-columns: 1fr; }
+      .nav-right { gap: var(--space-3); }
+      .site-footer { padding: var(--space-6) var(--space-4); }
+      .next-project { padding: var(--space-12) var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-inner">
+    <a href="index.html" class="nav-logo">Anton Tolkunov</a>
+    <div class="nav-right">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="case-hero">
+    <a href="index.html#work" class="case-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      All projects
+    </a>
+    <div class="case-meta-tags">
+      <span class="case-tag">Product design</span>
+      <span class="case-tag">AI-native</span>
+      <span class="case-tag">Mobile</span>
+      <span class="case-tag">Concept</span>
+    </div>
+    <h1 class="case-title">Sentinel</h1>
+    <p class="case-subtitle">Once the data has already leaked, the person wants the scale of it and a plan, without becoming a security specialist. The accounts get closed. The decision stays theirs.</p>
+  </section>
+
+  <div class="case-details">
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">Role</div>
+        <div class="detail-value">Product designer</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Context</div>
+        <div class="detail-value">Concept, from Secure Net</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Scope</div>
+        <div class="detail-value">One incident, four screens</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Tested</div>
+        <div class="detail-value">Hypothesis PoC, 5 real users</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-content">
+    <div class="case-section">
+      <p class="case-section-label">The job</p>
+      <h2>A breach notice gives awareness and no agency.</h2>
+      <p>The person learns they were found, then hunts for the service, remembers the password, changes it, turns on 2FA, and checks the other accounts. 65% of people reuse passwords, so one dump pulls dozens of logins with it.</p>
+      <p>Have I Been Pwned and Secure Net say you leaked. After that you are on your own. The agent sits in the gap between <strong>you leaked</strong> and <strong>you are closed</strong>.</p>
+      <div class="pull-quote"><p>The agent sorts by urgency. The person only approves.</p></div>
+    </div>
+
+    <div class="case-section">
+      <p class="case-section-label">Before / after</p>
+      <h2>The panic stays. The next step does not.</h2>
+      <div class="split">
+        <div class="split-row">
+          <p class="split-k">Functional</p>
+          <p>An unclear notice. I go through each service by hand.</p>
+          <p>You can see exactly what leaked. The plan is already sorted.</p>
+        </div>
+        <div class="split-row">
+          <p class="split-k">Emotional</p>
+          <p>Panic. What if they have my bank?</p>
+          <p>I can see the progress, and I decide what gets touched.</p>
+        </div>
+        <div class="split-row">
+          <p class="split-k">Cognitive</p>
+          <p>What to change, where, and in what order.</p>
+          <p>The agent sorts by confidence. I only approve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-wide">
+    <div class="case-section">
+      <p class="case-section-label">The prototype</p>
+      <h2>Four screens. Mobile, because that is where the notice arrives.</h2>
+      <p>One LinkedIn incident. Six items, sorted by how sure the match is. The agent runs only what it can, and only after approval. The bank and Spotify stay with the person.</p>
+      <div class="phones">
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/screen-alert.png" alt="Alert. The breach card with the leaked email, 94% match confidence, and a Critical mark."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Alert</strong>
+            <span>The leak is on the card, not only in the bubble. 94% is match confidence. Severity is a different scale.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/screen-plan.png" alt="Action plan. Two-factor is approved. The password change is skipped."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Action plan</strong>
+            <span>Approve or skip each row. A tick marks what was approved. A skip stays a skip.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/screen-execution.png" alt="Execution. A system permission dialog before the agent changes security settings."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Execution</strong>
+            <span>The agent takes only its own items. A system question comes before it acts. Deny asks again.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/screen-resolution.png" alt="Resolution. Closed, still open, and only the person can."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Resolution</strong>
+            <span>Three lines: closed, still open, only the person. A skipped 2FA is not written as enabled.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-content">
+    <div class="case-section">
+      <p class="case-section-label">What the tests changed</p>
+      <h2>Hypothesis proof of concept with the 5 real users.</h2>
+      <p>Five people, no security background, one leaked account. The bet was that they would let the agent change the password and turn on 2FA, because they could see what leaked and could refuse, and that they would keep the bank. These are the conclusions that changed the prototype.</p>
+      <div class="two">
+        <div>
+          <h3>What landed</h3>
+          <ul>
+            <li>Assessment came off the path. It was read as the same page.</li>
+            <li>One sentence before Approve: the LinkedIn session is already open, and the agent never sees the password.</li>
+            <li>The finale reads the actual decisions.</li>
+            <li>The leak is on the card. One sentence says what 94% means.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Left alone</h3>
+          <ul>
+            <li>The path now starts on a dashboard: one open incident, the rest quiet.</li>
+            <li>An About screen. It was not required.</li>
+            <li>A score on the screen. The person should feel the outcome, not a pass rate.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-wide">
+    <div class="case-section">
+      <p class="case-section-label">Visual system</p>
+      <h2>An instrument, not a security dashboard.</h2>
+      <p>Three Teenage Engineering products set the rule. A white or aluminum body. Outline marks. Color only when something is happening. The warning mark in Sentinel is built the same way: a contour, and critical red only on the threat. The rest is paper and graphite.</p>
+      <div class="refs">
+        <figure>
+          <img src="assets/sentinel/ref-op1.png" alt="Teenage Engineering OP-1, white keys and one orange control.">
+          <figcaption>OP-1. Took the limited palette and the mark as a contour. Left the synthesizer and the screen graphics.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sentinel/ref-po.webp" alt="Teenage Engineering Pocket Operator, a monochrome display and orange keys.">
+          <figcaption>Pocket Operator. Took the small screen that explains a process with almost no detail. Left the toys.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sentinel/ref-tp7.webp" alt="Teenage Engineering TP-7, an aluminum recorder with one orange record lamp.">
+          <figcaption>TP-7. Took the instrument, and the rule that color is a state. Left the reel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-content">
+    <div class="case-section">
+      <p class="case-section-label">The field</p>
+      <h2>Three products already do a piece of this. None finish the form.</h2>
+      <p><strong>Mozilla Monitor</strong> can find the breach and cannot close it. They say so on step two. Sentinel says it at the end, after the list. That sentence should move up.</p>
+      <p><strong>1Password Watchtower</strong> splits “the site leaked” from “this password leaked”. The prototype still collapses both into one percent. Their agent product asks for access, the person approves on their device, and the password never enters the agent. Same sentence as the LinkedIn reasoning. Neither product finishes the form.</p>
+      <p><strong>Cloaked</strong> is a paid identity suite. The alert says what, where, how bad, and one next step. Then a 24-hour guide and insurance. A weak match like Spotify does not fit that guide. The tone of the alert is worth taking. The guide is not.</p>
+      <p>The shared hole is continuity. This prototype tells one LinkedIn story. A second incident a month later has nowhere to go.</p>
+    </div>
+
+    <div class="case-section">
+      <p class="case-section-label">Where it comes from</p>
+      <h2>Inspired by Secure Net. Built for the person on the other side of the notice.</h2>
+      <p>Sentinel started from Vodafone Secure Net: breach notices, family access, antivirus onboarding, a digital safety check. Those flows tell someone they leaked, then leave them to finish alone. The work here was the connection between the person and the system. Support through the next step, and enough confidence to decide what to touch.</p>
+    </div>
+  </div>
+
+  <section class="next-project">
+    <div class="next-project-inner">
+      <p class="next-label">Related</p>
+      <a href="vodafone-secure-net.html" class="next-title">Vodafone Secure Net →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-copy">&copy; 2026 Anton Tolkunov</p>
+  <nav class="footer-links">
+    <a href="index.html#work">Work</a>
+    <a href="index.html#about">About</a>
+    <a href="mailto:antontolkunov@me.com">Email</a>
+    <a href="https://linkedin.com/in/antontolkunov" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </nav>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.querySelector('[data-theme-toggle]');
+  var sun = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  var moon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  function render() {
+    root.setAttribute('data-theme', theme);
+    if (!toggle) return;
+    toggle.innerHTML = theme === 'dark' ? sun : moon;
+    toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+  }
+  render();
+  if (toggle) toggle.addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    render();
+  });
+})();
+</script>
+</body>
+</html>

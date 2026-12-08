@@ -393,6 +393,7 @@
       object-fit: cover;
       transition: transform 600ms var(--ease);
     }
+    .card-thumb-top img { object-position: center 18%; }
     .project-card:hover .card-thumb img { transform: scale(1.04); }
 
     /* WIP placeholder thumb */
@@ -986,6 +987,31 @@
           </div>
           <div class="card-footer">
             <span class="card-metric"><strong>Hybrid pipeline</strong> · Influential IC</span>
+            <span class="card-arrow" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="/sentinel.html" class="project-card card-md reveal reveal-delay-2" tabindex="0" aria-label="Sentinel">
+          <div class="card-thumb card-thumb-top">
+            <img src="assets/sentinel/screen-alert.png"
+                 alt="Sentinel — breach alert on a phone"
+                 width="844" height="1732" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-tag">Product Design</span>
+              <span class="card-dot"></span>
+              <span class="card-tag">AI-native</span>
+              <span class="card-dot"></span>
+              <span class="card-tag">Concept</span>
+            </div>
+            <h2 class="card-title">Sentinel</h2>
+            <p class="card-desc">An agent for one leaked account. The person sees what leaked, approves what to touch, and keeps what the agent cannot do.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-metric"><strong>Hypothesis PoC</strong> · 5 real users</span>
             <span class="card-arrow" aria-hidden="true">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </span>

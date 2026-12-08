@@ -7,6 +7,8 @@ Summary:
 - Design style: dark minimal editorial, responsive, with light/dark theme toggle.
 
 Recent update:
+- Sentinel case on the homepage and at sentinel.html. Concept prototype, one LinkedIn breach, four mobile screens, Teenage Engineering references. Tests are framed as a hypothesis proof of concept with 5 real users: conclusions only, no session write-ups. Inspired by Secure Net, aimed at support and confidence after the notice. Assets in assets/sentinel/.
+- LinkedIn square for Visual QA, in the glass-phone style of the six-steps post: assets/article-visual-qa-sq.png (2160×2160). Two attempts, Live review and Ticket factory, into one Hybrid. No effort-model percentages.
 - Logo marks share one line under "Companies that trust me". Panasonic and Docsvision are cropped to their ink so the empty SVG padding does not drop them.
 - Spare Key is off the homepage. The case file stays in the repo, with no card.
 - Hero has no eyebrow. The page opens on the name. Location stays in the contact line.
