@@ -198,6 +198,19 @@
     .proto-open { text-align: center; margin: 0 0 var(--space-16); font-size: var(--text-sm); }
     .proto-open a { color: var(--color-text); border-bottom: 1px solid var(--color-accent); }
 
+    .devices { display: grid; grid-template-columns: 0.42fr 1fr; gap: var(--space-8); align-items: end; margin-top: var(--space-4); }
+    .slab { margin: 0; }
+    .slab-body { background: #1c1c1c; border-radius: 1.4rem; padding: 16px 12px 12px; box-shadow: 0 22px 48px rgba(28,28,28,0.16); }
+    .laptop .slab-body { border-radius: 0.85rem 0.85rem 0.35rem 0.35rem; padding: 10px 10px 8px; }
+    .slab-cam { width: 8px; height: 8px; border-radius: 999px; background: #000; margin: 0 auto 10px; }
+    .laptop .slab-cam { width: 6px; height: 6px; margin-bottom: 6px; }
+    .slab-screen { overflow: hidden; background: #faf9f7; border-radius: 0.7rem; }
+    .tablet .slab-screen { aspect-ratio: 834 / 1112; }
+    .laptop .slab-screen { aspect-ratio: 1440 / 900; border-radius: 0.35rem; }
+    .slab-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .slab-base { height: 16px; margin: 0 10%; background: #1c1c1c; border-radius: 0 0 10px 10px; position: relative; }
+    .slab-base::after { content: ""; position: absolute; left: 50%; top: 5px; width: 22%; height: 4px; transform: translateX(-50%); border-radius: 999px; background: #3a3a3a; }
+
     .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
     .refs figure { display: flex; flex-direction: column; gap: var(--space-3); }
     .refs img { width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-2); }
@@ -229,7 +242,7 @@
     @media (max-width: 800px) {
       .nav-inner, .case-hero, .case-details, .case-content, .case-wide, .site-footer { padding-left: var(--space-4); padding-right: var(--space-4); }
       .case-hero { padding-top: var(--space-10); }
-      .details-grid, .split-row, .phones, .refs, .two { grid-template-columns: 1fr; }
+      .details-grid, .split-row, .phones, .refs, .two, .devices { grid-template-columns: 1fr; }
       .nav-right { gap: var(--space-3); }
       .site-footer { padding: var(--space-6) var(--space-4); }
       .next-project { padding: var(--space-12) var(--space-4); }
@@ -394,6 +407,34 @@
           <figcaption class="phone-cap">
             <strong>Resolution</strong>
             <span>Three lines: closed, still open, only the person. A skipped 2FA is not written as enabled.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p>The column does not grow to fill the glass. On a tablet the steps stay in a row. On a laptop the process moves into the rail, and exposed data sits beside the conversation.</p>
+      <div class="devices">
+        <figure class="slab tablet">
+          <div class="slab-body">
+            <div class="slab-cam"></div>
+            <div class="slab-screen">
+              <img src="assets/sentinel/screen-tablet.png" width="1302" height="1734" alt="Tablet. The alert stays one column. The steps stay in a row across the top.">
+            </div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Tablet</strong>
+            <span>Same column as the phone. The card does not stretch.</span>
+          </figcaption>
+        </figure>
+        <figure class="slab laptop">
+          <div class="slab-body">
+            <div class="slab-cam"></div>
+            <div class="slab-screen">
+              <img src="assets/sentinel/screen-laptop.png" width="1700" height="1062" alt="Laptop. The process sits in a rail. Exposed data sits beside the conversation.">
+            </div>
+          </div>
+          <div class="slab-base"></div>
+          <figcaption class="phone-cap">
+            <strong>Laptop</strong>
+            <span>The rail takes the process. Exposed data leaves the column.</span>
           </figcaption>
         </figure>
       </div>
