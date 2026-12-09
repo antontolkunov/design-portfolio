@@ -160,6 +160,7 @@
     .case-section p { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.75; margin-bottom: var(--space-5); }
     .case-section p:last-child { margin-bottom: 0; }
     .case-section strong { color: var(--color-text); font-weight: 600; }
+    .case-section .case-source { font-size: var(--text-xs); color: var(--color-text-faint); line-height: 1.6; }
     .pull-quote {
       border-left: 2px solid var(--color-accent);
       padding: var(--space-4) var(--space-6);
@@ -504,6 +505,17 @@
       <p><strong>1Password Watchtower</strong> separates “the site leaked” from “this password leaked”, which the prototype still squashes into a single percentage. Their agent product asks for access, the person approves on their own device, and the password never reaches the agent. It's the same reasoning Sentinel gives for LinkedIn.</p>
       <p><strong>Cloaked</strong> is a paid identity suite. Its alert covers what happened, where, how bad it is, and one next step, followed by a 24-hour guide and insurance. A weak match like Spotify doesn't fit that guide, so the tone of the alert is worth borrowing and the guide isn't.</p>
       <p>Continuity is still open. Monitor and Watchtower keep watching after the first dump, but this prototype tells a single LinkedIn story, and a second incident a month later would have nowhere to go.</p>
+    </div>
+
+    <div class="case-section">
+      <p class="case-section-label">Business impact</p>
+      <h2>Millions of people in Germany land in this stretch every year, and nobody sells them the next step.</h2>
+      <p><strong>Market.</strong> About 78.9 million people in Germany are online. In Bitkom's 2025 survey, 30% of them said someone had got hold of personal information such as passwords in the past twelve months, and 9% said the login to an online service had been spied out. That second group is the core audience: roughly 7 million people a year with a stolen login and nobody to close it for them. If one in a hundred pays €3 a month, that comes to about 70,000 subscribers and €2.5 million a year. These are planning estimates, and the real conversion has to come from a pilot.</p>
+      <p><strong>Positioning.</strong> Checking is free and already familiar. HPI's Identity Leak Checker has been used by more than 18.6 million people, and Have I Been Pwned and Mozilla Monitor do the same job. Paid suites like Cloaked, at $9.99 a month, bundle aliases and insurance for the US market, and Mozilla shut down its paid Monitor Plus in December 2025 without ever launching it in Germany. Sentinel takes the notice those free tools already produce and closes the accounts, with the person approving each step. Because it does one job, it should cost well under a suite.</p>
+      <p><strong>Getting it to people.</strong> The cheapest route is through a carrier. Secure Net already sends breach notices to Vodafone customers, so Sentinel can be the button inside that notice and be billed to the phone contract, which saves paying to acquire each user. Around that, search ads can catch the queries people type right after a leak, like “Datenleck was tun” or “Passwort geleakt”, short campaigns can run while a big public leak is in the news, and insurers that sell legal or household cover are natural partners, since Bitkom found that 76% of internet users have no cyber cover at all.</p>
+      <p><strong>Cost to build.</strong> A German MVP takes about six months with a team of six: a product designer, a product manager, two mobile engineers, a backend engineer and a security engineer. At German rates that comes to roughly €350–450k, plus €30–50k for an external penetration test and a GDPR review. Model calls are small by comparison, a few cents per incident, because the agent reasons over one notice at a time.</p>
+      <p><strong>Next steps.</strong> The first is the five usability sessions, which haven't been run yet, and the hypothesis survives only if three of the five pass. After that comes a pilot inside Secure Net with real connections to the ten services Germans use most, starting with the ones that support passkeys or OAuth, so the agent never has to handle a password. Then come the things the field already does better: telling “the site leaked” apart from “your password leaked”, watching for the next incident, and family access, so one person can close the accounts of a parent.</p>
+      <p class="case-source">Sources: DataReportal, Digital 2025: Germany; Bitkom, Cyberkriminalität 2025; HPI Identity Leak Checker; Cloaked pricing; Mozilla, Monitor Plus shutdown notice. Subscriber, revenue and cost figures are the designer's estimates.</p>
     </div>
 
     <div class="case-section">
