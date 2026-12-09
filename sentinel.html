@@ -192,6 +192,11 @@
     .phone-cap { margin-top: var(--space-4); }
     .phone-cap strong { display: block; font-size: var(--text-sm); margin-bottom: var(--space-1); }
     .phone-cap span { display: block; font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+    .phone-live { width: min(100%, 390px); margin: var(--space-8) auto var(--space-4); }
+    .phone-live .phone-screen { aspect-ratio: auto; height: min(760px, 78vh); }
+    .phone-live iframe { width: 100%; height: 100%; border: 0; display: block; background: #faf9f7; }
+    .proto-open { text-align: center; margin: 0 0 var(--space-16); font-size: var(--text-sm); }
+    .proto-open a { color: var(--color-text); border-bottom: 1px solid var(--color-accent); }
 
     .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
     .refs figure { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -319,8 +324,21 @@
   <div class="case-wide">
     <div class="case-section">
       <p class="case-section-label">The prototype</p>
-      <h2>Four screens. Mobile, because that is where the notice arrives.</h2>
-      <p>One LinkedIn incident. Six items, sorted by how sure the match is. The agent runs only what it can, and only after approval. The bank and Spotify stay with the person.</p>
+      <h2>Mobile, because that is where the notice arrives.</h2>
+      <p>One LinkedIn incident. Six items, sorted by how sure the match is. The agent runs only what it can, and only after approval. The bank and Spotify stay with the person. The phone below is the prototype. It starts on the dashboard.</p>
+      <figure class="phone phone-live">
+        <span class="phone-side-l" style="top:88px;height:28px"></span>
+        <span class="phone-side-l" style="top:128px;height:48px"></span>
+        <span class="phone-side-r" style="top:112px;height:64px"></span>
+        <div class="phone-body">
+          <div class="phone-island"></div>
+          <div class="phone-screen">
+            <iframe title="Sentinel prototype" src="/sentinel-app/?step=dashboard"></iframe>
+          </div>
+          <div class="phone-bar"></div>
+        </div>
+      </figure>
+      <p class="proto-open"><a href="/sentinel-app/?step=dashboard">Open the prototype</a></p>
       <div class="phones">
         <figure class="phone">
           <span class="phone-side-l" style="top:88px;height:28px"></span>
@@ -445,6 +463,12 @@
       <p class="case-section-label">Where it comes from</p>
       <h2>Inspired by Secure Net. Built for the person on the other side of the notice.</h2>
       <p>Sentinel started from Vodafone Secure Net: breach notices, family access, antivirus onboarding, a digital safety check. Those flows tell someone they leaked, then leave them to finish alone. The work here was the connection between the person and the system. Support through the next step, and enough confidence to decide what to touch.</p>
+    </div>
+
+    <div class="case-section">
+      <p class="case-section-label">Working with AI</p>
+      <h2>The agent drafts. The call stays with the designer.</h2>
+      <p>An AI coding agent built the prototype and this page. It wrote from decisions already made: what may be touched, what the person keeps, and which sentence is allowed on the screen. Those calls stayed with the designer. Same rule as the product.</p>
     </div>
   </div>
 
