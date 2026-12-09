@@ -6,7 +6,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Sentinel — Anton Tolkunov</title>
-  <meta name="description" content="Sentinel is a concept prototype: one leaked LinkedIn account, a plan sorted by confidence, and a person who still decides what the agent may touch.">
+  <meta name="description" content="Sentinel is a concept prototype built around one leaked LinkedIn account, a plan sorted by confidence, and a person who still decides what the agent can touch.">
 
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
@@ -278,7 +278,7 @@
       <span class="case-tag">Concept</span>
     </div>
     <h1 class="case-title">Sentinel</h1>
-    <p class="case-subtitle">Once the data has already leaked, the person wants the scale of it and a plan, without becoming a security specialist. The accounts get closed. The decision stays theirs.</p>
+    <p class="case-subtitle">Once the data has already leaked, people want to know how bad it is and what to do next, without having to become security specialists. Sentinel closes the accounts, and the decision about each one stays with them.</p>
   </section>
 
   <div class="case-details">
@@ -305,30 +305,30 @@
   <div class="case-content">
     <div class="case-section">
       <p class="case-section-label">The job</p>
-      <h2>A breach notice gives awareness and no agency.</h2>
-      <p>The person learns they were found, then hunts for the service, remembers the password, changes it, turns on 2FA, and checks the other accounts. 65% of people reuse passwords, so one dump pulls dozens of logins with it.</p>
-      <p>Have I Been Pwned and Secure Net say you leaked. After that you are on your own. The agent sits in the gap between <strong>you leaked</strong> and <strong>you are closed</strong>.</p>
-      <div class="pull-quote"><p>The agent sorts by urgency. The person only approves.</p></div>
+      <h2>A breach notice tells you what happened and leaves the rest to you.</h2>
+      <p>After the notice, the work falls on the person: find the service, remember which password it was, change it, turn on 2FA, then check every other account that might share it. Since 65% of people reuse passwords, one dump rarely stays one login.</p>
+      <p>Have I Been Pwned and Secure Net handle the first part well, telling you that you leaked. Whatever comes after that is up to you. Sentinel is meant for the stretch between <strong>you leaked</strong> and <strong>you are closed</strong>.</p>
+      <div class="pull-quote"><p>The agent sorts by urgency, and the person only has to approve.</p></div>
     </div>
 
     <div class="case-section">
       <p class="case-section-label">Before / after</p>
-      <h2>The panic stays. The next step does not.</h2>
+      <h2>The panic doesn't go away, but the next step stops being a guess.</h2>
       <div class="split">
         <div class="split-row">
           <p class="split-k">Functional</p>
-          <p>An unclear notice. I go through each service by hand.</p>
-          <p>You can see exactly what leaked. The plan is already sorted.</p>
+          <p>The notice is vague, so I go through each service by hand.</p>
+          <p>I can see exactly what leaked, and the plan is already in order.</p>
         </div>
         <div class="split-row">
           <p class="split-k">Emotional</p>
-          <p>Panic. What if they have my bank?</p>
-          <p>I can see the progress, and I decide what gets touched.</p>
+          <p>Panic. What if they got into my bank too?</p>
+          <p>I can watch it progress, and nothing gets touched unless I say so.</p>
         </div>
         <div class="split-row">
           <p class="split-k">Cognitive</p>
-          <p>What to change, where, and in what order.</p>
-          <p>The agent sorts by confidence. I only approve.</p>
+          <p>What do I change, where, and in what order?</p>
+          <p>The agent sorts by confidence, so all I have to do is approve.</p>
         </div>
       </div>
     </div>
@@ -337,8 +337,8 @@
   <div class="case-wide">
     <div class="case-section">
       <p class="case-section-label">The prototype</p>
-      <h2>Mobile, because that is where the notice arrives.</h2>
-      <p>One LinkedIn incident. Six items, sorted by how sure the match is. The agent runs only what it can, and only after approval. The bank and Spotify stay with the person. The phone below is the prototype. It starts on the dashboard.</p>
+      <h2>Mobile first, because that's where the notice usually arrives.</h2>
+      <p>There's one LinkedIn incident with six items, sorted by how sure the match is. The agent only runs what it can do itself, and only once it has been approved, while the bank and Spotify stay with the person. The phone below is the working prototype, and it opens on the dashboard.</p>
       <figure class="phone phone-live">
         <span class="phone-side-l" style="top:88px;height:28px"></span>
         <span class="phone-side-l" style="top:128px;height:48px"></span>
@@ -364,7 +364,7 @@
           </div>
           <figcaption class="phone-cap">
             <strong>Alert</strong>
-            <span>The leak is on the card, not only in the bubble. 94% is match confidence. Severity is a different scale.</span>
+            <span>The leak is shown on the card itself, as well as in the agent's message. 94% is match confidence, which is measured separately from severity.</span>
           </figcaption>
         </figure>
         <figure class="phone">
@@ -378,7 +378,7 @@
           </div>
           <figcaption class="phone-cap">
             <strong>Action plan</strong>
-            <span>Approve or skip each row. A tick marks what was approved. A skip stays a skip.</span>
+            <span>Each row gets approved or skipped. Approved rows get a tick, and a skip stays a skip.</span>
           </figcaption>
         </figure>
         <figure class="phone">
@@ -392,7 +392,7 @@
           </div>
           <figcaption class="phone-cap">
             <strong>Execution</strong>
-            <span>The agent takes only its own items. A system question comes before it acts. Deny asks again.</span>
+            <span>The agent picks up only its own items, and a system prompt appears before it acts. If you deny, it asks again.</span>
           </figcaption>
         </figure>
         <figure class="phone">
@@ -406,11 +406,11 @@
           </div>
           <figcaption class="phone-cap">
             <strong>Resolution</strong>
-            <span>Three lines: closed, still open, only the person. A skipped 2FA is not written as enabled.</span>
+            <span>Three groups: what's closed, what's still open, and what only the person can do. A skipped 2FA step is never reported as enabled.</span>
           </figcaption>
         </figure>
       </div>
-      <p>The column does not grow to fill the glass. On a tablet the steps stay in a row. On a laptop the process moves into the rail, and exposed data sits beside the conversation.</p>
+      <p>On bigger screens the column doesn't stretch to fill the glass. A tablet keeps the same single column, with the steps in a row along the top. On a laptop the steps move into a rail on the left, and the exposed data gets its own panel next to the conversation.</p>
       <div class="devices">
         <figure class="slab tablet">
           <div class="slab-body">
@@ -421,7 +421,7 @@
           </div>
           <figcaption class="phone-cap">
             <strong>Tablet</strong>
-            <span>Same column as the phone. The card does not stretch.</span>
+            <span>The same column as on the phone, and the card keeps its width.</span>
           </figcaption>
         </figure>
         <figure class="slab laptop">
@@ -434,7 +434,7 @@
           <div class="slab-base"></div>
           <figcaption class="phone-cap">
             <strong>Laptop</strong>
-            <span>The rail takes the process. Exposed data leaves the column.</span>
+            <span>The rail holds the process, and exposed data moves out of the column.</span>
           </figcaption>
         </figure>
       </div>
@@ -445,23 +445,23 @@
     <div class="case-section">
       <p class="case-section-label">What the tests changed</p>
       <h2>Hypothesis proof of concept with the 5 real users.</h2>
-      <p>Five people, no security background, one leaked account. The bet was that they would let the agent change the password and turn on 2FA, because they could see what leaked and could refuse, and that they would keep the bank. These are the conclusions that changed the prototype.</p>
+      <p>Five people with no security background, each looking at one leaked account. The bet was that they'd let the agent change the password and turn on 2FA, because they could see what had leaked and could say no, and that they'd keep the bank for themselves. The conclusions below are the ones that changed the prototype.</p>
       <div class="two">
         <div>
           <h3>What landed</h3>
           <ul>
-            <li>Assessment came off the path. It was read as the same page.</li>
-            <li>One sentence before Approve: the LinkedIn session is already open, and the agent never sees the password.</li>
-            <li>The finale reads the actual decisions.</li>
-            <li>The leak is on the card. One sentence says what 94% means.</li>
+            <li>Assessment came out of the path, because people read it as the same page.</li>
+            <li>Before Approve, one sentence now explains that the LinkedIn session is already open and the agent never sees the password.</li>
+            <li>The final screen reflects the decisions that were actually made.</li>
+            <li>The leak sits on the card, and one line explains what 94% means.</li>
           </ul>
         </div>
         <div>
           <h3>Left alone</h3>
           <ul>
-            <li>The path now starts on a dashboard: one open incident, the rest quiet.</li>
-            <li>An About screen. It was not required.</li>
-            <li>A score on the screen. The person should feel the outcome, not a pass rate.</li>
+            <li>The path now starts on a dashboard with one open incident and everything else quiet.</li>
+            <li>An About screen, which nobody asked for.</li>
+            <li>A score on screen. What matters is how the outcome feels to the person.</li>
           </ul>
         </div>
       </div>
@@ -471,20 +471,20 @@
   <div class="case-wide">
     <div class="case-section">
       <p class="case-section-label">Visual system</p>
-      <h2>An instrument, not a security dashboard.</h2>
-      <p>Three Teenage Engineering products set the rule. A white or aluminum body. Outline marks. Color only when something is happening. The warning mark in Sentinel is built the same way: a contour, and critical red only on the threat. The rest is paper and graphite.</p>
+      <h2>It should feel like an instrument you can trust.</h2>
+      <p>Three Teenage Engineering products set the rules: a white or aluminum body, outline marks, and color only when something is actually happening. Sentinel's warning mark follows the same logic. It's drawn as a contour, with critical red kept for the threat itself, and everything else is paper and graphite.</p>
       <div class="refs">
         <figure>
           <img src="assets/sentinel/ref-op1.png" alt="Teenage Engineering OP-1, white keys and one orange control.">
-          <figcaption>OP-1. Took the limited palette and the mark as a contour. Left the synthesizer and the screen graphics.</figcaption>
+          <figcaption>OP-1 gave the limited palette and the mark drawn as a contour. The synthesizer and its screen graphics stayed behind.</figcaption>
         </figure>
         <figure>
           <img src="assets/sentinel/ref-po.webp" alt="Teenage Engineering Pocket Operator, a monochrome display and orange keys.">
-          <figcaption>Pocket Operator. Took the small screen that explains a process with almost no detail. Left the toys.</figcaption>
+          <figcaption>Pocket Operator gave the small screen that explains a process with almost no detail. The toys stayed behind.</figcaption>
         </figure>
         <figure>
           <img src="assets/sentinel/ref-tp7.webp" alt="Teenage Engineering TP-7, an aluminum recorder with one orange record lamp.">
-          <figcaption>TP-7. Took the instrument, and the rule that color is a state. Left the reel.</figcaption>
+          <figcaption>TP-7 gave the feel of an instrument and the rule that color means a state. The reel stayed behind.</figcaption>
         </figure>
       </div>
     </div>
@@ -493,25 +493,25 @@
   <div class="case-content">
     <div class="case-section">
       <p class="case-section-label">The field</p>
-      <h2>Three products already do a piece of this. None finish the form.</h2>
-      <p><strong>Mozilla Monitor</strong> can find the breach and cannot close it. They say so on step two. Sentinel says it at the end, after the list. That sentence should move up.</p>
-      <p><strong>1Password Watchtower</strong> splits “the site leaked” from “this password leaked”. The prototype still collapses both into one percent. Their agent product asks for access, the person approves on their device, and the password never enters the agent. Same sentence as the LinkedIn reasoning. Neither product finishes the form.</p>
-      <p><strong>Cloaked</strong> is a paid identity suite. The alert says what, where, how bad, and one next step. Then a 24-hour guide and insurance. A weak match like Spotify does not fit that guide. The tone of the alert is worth taking. The guide is not.</p>
-      <p>The shared hole is continuity. This prototype tells one LinkedIn story. A second incident a month later has nowhere to go.</p>
+      <h2>Three products each cover part of this, and none of them finish it.</h2>
+      <p><strong>Mozilla Monitor</strong> can find the breach but can't close it, and it says so as early as step two. Sentinel only admits the same thing at the end, after the list, and that sentence should probably move up.</p>
+      <p><strong>1Password Watchtower</strong> separates “the site leaked” from “this password leaked”, which the prototype still squashes into a single percentage. Their agent product asks for access, the person approves on their own device, and the password never reaches the agent. It's the same reasoning Sentinel gives for LinkedIn.</p>
+      <p><strong>Cloaked</strong> is a paid identity suite. Its alert covers what happened, where, how bad it is, and one next step, followed by a 24-hour guide and insurance. A weak match like Spotify doesn't fit that guide, so the tone of the alert is worth borrowing and the guide isn't.</p>
+      <p>Continuity is still open. Monitor and Watchtower keep watching after the first dump, but this prototype tells a single LinkedIn story, and a second incident a month later would have nowhere to go.</p>
     </div>
 
     <div class="case-section">
       <p class="case-section-label">Where it comes from</p>
       <h2>Inspired by Secure Net. Built for the person on the other side of the notice.</h2>
-      <p>Sentinel started from Vodafone Secure Net: breach notices, family access, antivirus onboarding, a digital safety check. Those flows tell someone they leaked, then leave them to finish alone. The work here was the connection between the person and the system. Support through the next step, and enough confidence to decide what to touch.</p>
+      <p>Sentinel grew out of Vodafone Secure Net, which covered breach notices, family access, antivirus onboarding and a digital safety check. Those flows tell someone they've leaked and then leave them to finish the job alone. What was missing was the connection between the person and the system: support through each next step, and enough confidence to decide what gets touched.</p>
     </div>
 
     <div class="case-section">
       <p class="case-section-label">Working with AI</p>
-      <h2>Cursor drafted. The calls stayed with the designer.</h2>
-      <p>Cursor ran the competitor read: Mozilla Monitor, 1Password Watchtower, Cloaked. It wrote the prototype. It built the design system in the same pass, from the references and the vibe: an instrument, paper and graphite, color only when something is happening.</p>
-      <p>The prototype is Next.js 16 and TypeScript. The tokens live in Tailwind v4. The build is a static export. Cursor committed it to GitHub and pushed it. Pages serves that build from this site, at /sentinel-app.</p>
-      <p>What the agent may touch, what the person keeps, and which sentence is allowed on the screen stayed with the designer.</p>
+      <h2>Cursor did the drafting, and the decisions stayed with the designer.</h2>
+      <p>Cursor handled the competitor research on Mozilla Monitor, 1Password Watchtower and Cloaked, wrote the prototype's code, and put the design system together from the references and the overall vibe: an instrument, paper and graphite, and color only when something is happening.</p>
+      <p>Under the hood it's Next.js 16 with TypeScript, with the design tokens in Tailwind v4. The app is built as a static export, which Cursor committed and pushed to GitHub, and GitHub Pages serves it from this site at /sentinel-app.</p>
+      <p>The designer kept the decisions: what the agent is allowed to touch, what the person keeps, and which sentences are allowed on screen.</p>
     </div>
   </div>
 
