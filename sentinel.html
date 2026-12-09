@@ -509,14 +509,88 @@
 
     <div class="case-section">
       <p class="case-section-label">Business impact</p>
-      <h2>Millions of people in Germany land in this stretch every year, and nobody sells them the next step.</h2>
-      <p><strong>Market.</strong> About 78.9 million people in Germany are online. In Bitkom's 2025 survey, 30% of them said someone had got hold of personal information such as passwords in the past twelve months, and 9% said the login to an online service had been spied out. That second group is the core audience: roughly 7 million people a year with a stolen login and nobody to close it for them. If one in a hundred pays €3 a month, that comes to about 70,000 subscribers and €2.5 million a year. These are planning estimates, and the real conversion has to come from a pilot.</p>
-      <p><strong>Positioning.</strong> Checking is free and already familiar. HPI's Identity Leak Checker has been used by more than 18.6 million people, and Have I Been Pwned and Mozilla Monitor do the same job. Paid suites like Cloaked, at $9.99 a month, bundle aliases and insurance for the US market, and Mozilla shut down its paid Monitor Plus in December 2025 without ever launching it in Germany. Sentinel takes the notice those free tools already produce and closes the accounts, with the person approving each step. Because it does one job, it should cost well under a suite.</p>
-      <p><strong>Getting it to people.</strong> The cheapest route is through a carrier. Secure Net already sends breach notices to Vodafone customers, so Sentinel can be the button inside that notice and be billed to the phone contract, which saves paying to acquire each user. Around that, search ads can catch the queries people type right after a leak, like “Datenleck was tun” or “Passwort geleakt”, short campaigns can run while a big public leak is in the news, and insurers that sell legal or household cover are natural partners, since Bitkom found that 76% of internet users have no cyber cover at all.</p>
-      <p><strong>Cost to build.</strong> A German MVP takes about six months with a team of six: a product designer, a product manager, two mobile engineers, a backend engineer and a security engineer. At German rates that comes to roughly €350–450k, plus €30–50k for an external penetration test and a GDPR review. Model calls are small by comparison, a few cents per incident, because the agent reasons over one notice at a time.</p>
-      <p><strong>Next steps.</strong> The first is the five usability sessions, which haven't been run yet, and the hypothesis survives only if three of the five pass. After that comes a pilot inside Secure Net with real connections to the ten services Germans use most, starting with the ones that support passkeys or OAuth, so the agent never has to handle a password. Then come the things the field already does better: telling “the site leaked” apart from “your password leaked”, watching for the next incident, and family access, so one person can close the accounts of a parent.</p>
-      <p class="case-source">Sources: DataReportal, Digital 2025: Germany; Bitkom, Cyberkriminalität 2025; HPI Identity Leak Checker; Cloaked pricing; Mozilla, Monitor Plus shutdown notice. Subscriber, revenue and cost figures are the designer's estimates.</p>
+      <h2>German insurers already pay for stolen logins, and none of them closes the account.</h2>
+      <p><strong>Market.</strong> About 78.9 million people in Germany are online. In Bitkom's 2025 survey, 9% of them said the login to an online service had been spied out in the past twelve months, which is roughly 7 million people a year with a stolen login. Most of them already hold household cover: German insurers carry 27.3 million household contents policies, and the cyber add-ons are sold on top of those.</p>
+      <p><strong>What insurers sell today.</strong> ERGO's household policy pays up to €1,500 when someone misuses your account data, HUK's Online-Schutz raises phishing cover to €5,000, and Generali's Konto- und Finanzschutzbrief goes up to €10,000 a year. AXA's Internetschutz, at €28 a year, adds an Online-Schutz-Radar that watches the internet and the dark web, and Allianz Partners sells Allyz Cyber with breach alerts and a password manager. The white-label suppliers behind this kind of service, Europ Assistance, Tenerity, Defentry and EyeonID, all stop at the same point: they find the leak, send an alert, recommend steps and put a hotline behind it.</p>
+      <p><strong>Positioning.</strong> In Germany nobody closes the account for the person. In the US, Aura, which MetLife resells, replaces a breached password in one click, and Syba puts an engineer on the incident. Sentinel fills that gap for German insurers: it starts from the alert they already send and closes the accounts inside their own app, with the person approving each step. For the insurer, an account closed in time is a claim that never comes, and the service gives them a reason to be in the customer's life between signing the policy and filing a claim.</p>
+      <p><strong>Getting it to people.</strong> There are two ways to sell it. Insurers can license it directly and put it into the cyber add-on they already sell, or monitoring suppliers like Tenerity and Europ Assistance can offer it as a module after their alert. Either way the insurer's renewal letters and app do the marketing, and the price is per active policy. If one large insurer puts it into a million household policies at €0.50 a month, that comes to about €6 million a year.</p>
+      <p><strong>Cost to build.</strong> The core takes about six months with a team of six: a product designer, a product manager, two mobile engineers, a backend engineer and a security engineer. At German rates that comes to roughly €350–450k, plus €30–50k for an external penetration test and a GDPR review. Each insurer then needs its own integration, covering single sign-on, its brand, its app container and its claims API, at roughly €100–150k. Model calls cost a few cents per incident.</p>
+      <p><strong>Risks.</strong> Insurers buy slowly, and a deal can take more than a year. Their lawyers will worry about an agent that acts inside customers' accounts, which is why every step in Sentinel needs the person's approval, and that approval is the main argument in the pitch. Aura shows that a monitoring supplier could build the same thing, so the window is open but won't stay open forever.</p>
+      <p><strong>Next steps.</strong> The first is the five usability sessions, which haven't been run yet, and the hypothesis survives only if three of the five pass. After that comes a pilot with one insurer on a group of household policyholders, comparing claims for misused account data against a control group, with real connections to the ten services Germans use most, starting with passkeys and OAuth so the agent never has to handle a password. Household cover already includes everyone living in the home, so family access, where one person closes the accounts of a parent, fits the policy as it stands.</p>
+      <p class="case-source">Sources: DataReportal, Digital 2025: Germany; Bitkom, Cyberkriminalität 2025; GDV, Statistiken zur deutschen Versicherungswirtschaft 2025; product pages from ERGO, HUK-COBURG, Generali, AXA, Allianz Partners, Europ Assistance, Tenerity, Defentry, EyeonID, Aura/MetLife and Syba. Revenue and cost figures are the designer's estimates.</p>
     </div>
+  </div>
+
+  <div class="case-wide">
+    <div class="case-section">
+      <p class="case-section-label">White label</p>
+      <h2>The same agent inside Mein ERGO and Meine AXA.</h2>
+      <p>A single parameter changes the brand. The insurer takes the primary actions, the agent's mark, the typeface and the header of its own app, and the agent speaks under the insurer's name. Critical, warning and safe stay with Sentinel, because a threat has to look the same in every app. ERGO's ruby sits close to critical red, and they meet on the plan screen, where the confidence bars keep their numbers and the buttons keep their labels, so neither has to rely on hue.</p>
+      <p>The insurer also adds two things a standalone app can't offer. The notice comes from cover the person already pays for, and if money has already moved, the last screen opens a claim with the incident attached.</p>
+      <div class="phones">
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/wl-ergo-dashboard.png" alt="Mein ERGO. A household cover notice about the LinkedIn breach above the open incident."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Mein ERGO, home</strong>
+            <span>The notice comes from household cover the person already has, and the €1,500 limit is stated up front.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/wl-axa-dashboard.png" alt="Meine AXA. The Online-Schutz-Radar notice above the open incident."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Meine AXA, home</strong>
+            <span>AXA's radar finds the leak, and Internetschutz now offers to close the account as well as warn about it.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/wl-ergo-plan.png" alt="Mein ERGO. The action plan with ruby Approve buttons next to red confidence bars."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Mein ERGO, plan</strong>
+            <span>The brand ruby sits next to critical red here, so each one carries a word or a number.</span>
+          </figcaption>
+        </figure>
+        <figure class="phone">
+          <span class="phone-side-l" style="top:88px;height:28px"></span>
+          <span class="phone-side-l" style="top:128px;height:48px"></span>
+          <span class="phone-side-r" style="top:112px;height:64px"></span>
+          <div class="phone-body">
+            <div class="phone-island"></div>
+            <div class="phone-screen"><img src="assets/sentinel/wl-axa-resolution.png" alt="Meine AXA. The resolution split with a prefilled claim card at the end."></div>
+            <div class="phone-bar"></div>
+          </div>
+          <figcaption class="phone-cap">
+            <strong>Meine AXA, result</strong>
+            <span>After the split, the claim is prefilled with the incident in case money already moved.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="proto-open" style="margin-bottom:var(--space-4)"><a href="/sentinel-app/?step=dashboard&amp;brand=ergo">Open as ERGO</a> &nbsp;·&nbsp; <a href="/sentinel-app/?step=dashboard&amp;brand=axa">Open as AXA</a></p>
+      <p class="case-source" style="text-align:center">A design concept, not affiliated with or endorsed by ERGO or AXA. Nunito Sans stands in for ERGO's FS Me, and AXA uses Source Sans.</p>
+    </div>
+  </div>
+
+  <div class="case-content">
 
     <div class="case-section">
       <p class="case-section-label">Where it comes from</p>
