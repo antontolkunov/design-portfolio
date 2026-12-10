@@ -10,6 +10,9 @@
 
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -130,6 +133,14 @@
       margin-bottom: var(--space-6);
     }
     .case-subtitle { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 54ch; line-height: 1.55; }
+    .case-hero-visual {
+      margin-top: var(--space-10);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #faf9f7;
+    }
+    .case-hero-visual img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
 
     .case-details { max-width: var(--content-wide); margin-inline: auto; padding: 0 var(--space-8) var(--space-16); }
     .details-grid {
@@ -219,6 +230,71 @@
     .refs img { width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-2); }
     .refs figcaption { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
 
+    /* Sentinel design system specimen — product tokens, not the portfolio's */
+    .ds {
+      --ds-bg: #faf9f7; --ds-surface: #ffffff; --ds-surface-2: #f0efec;
+      --ds-border: #d4d2cc; --ds-t1: #1c1c1c; --ds-t2: #6b6b68; --ds-t3: #9c9a96;
+      --ds-agent: #2d2d2d; --ds-crit: #c0392b; --ds-warn: #b8860b; --ds-ok: #2e7d58;
+      --ds-sans: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+      --ds-head: "Space Grotesk", "Helvetica Neue", sans-serif;
+      --ds-mono: "IBM Plex Mono", ui-monospace, monospace;
+      margin-top: var(--space-10);
+      background: var(--ds-bg);
+      color: var(--ds-t1);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      font-family: var(--ds-sans);
+    }
+    .ds-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+      padding-bottom: var(--space-4); margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .ds-head strong { font-family: var(--ds-head); font-size: var(--text-base); font-weight: 600; letter-spacing: -0.02em; }
+    .ds-head span { font-family: var(--ds-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-t3); }
+    .ds-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-8); }
+    .ds-block { display: flex; flex-direction: column; gap: var(--space-3); }
+    .ds-label { font-family: var(--ds-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-t3); }
+    .ds-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--ds-border); border: 1px solid var(--ds-border); }
+    .ds-swatch { background: var(--ds-bg); padding: var(--space-3); display: flex; flex-direction: column; gap: 8px; }
+    .ds-chip { width: 100%; aspect-ratio: 2.2 / 1; border: 1px solid var(--ds-border); }
+    .ds-swatch b { font-family: var(--ds-sans); font-size: 13px; font-weight: 500; }
+    .ds-swatch code { font-family: var(--ds-mono); font-size: 10px; color: var(--ds-t2); }
+    .ds-type { display: flex; flex-direction: column; gap: 1px; background: var(--ds-border); border: 1px solid var(--ds-border); }
+    .ds-type-row { background: var(--ds-bg); padding: var(--space-4); display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-4); align-items: baseline; }
+    .ds-type-row .meta { font-family: var(--ds-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-t3); line-height: 1.4; }
+    .ds-type-row .sample-head { font-family: var(--ds-head); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+    .ds-type-row .sample-body { font-family: var(--ds-sans); font-size: 14px; line-height: 1.5; color: var(--ds-t2); }
+    .ds-type-row .sample-mono { font-family: var(--ds-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-t1); }
+    .ds-bits { display: flex; flex-direction: column; gap: var(--space-4); }
+    .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    .ds-mark {
+      width: 32px; height: 32px; border: 1.5px solid var(--ds-agent); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; background: rgba(45,45,45,0.06); color: var(--ds-agent);
+    }
+    .ds-mark-name { font-family: var(--ds-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ds-t3); }
+    .ds-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid;
+      font-family: var(--ds-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .ds-badge.crit { border-color: var(--ds-crit); color: var(--ds-crit); }
+    .ds-badge.warn { border-color: var(--ds-warn); color: var(--ds-warn); }
+    .ds-badge.ok { border-color: var(--ds-ok); color: var(--ds-ok); }
+    .ds-badge.mute { border-color: var(--ds-border); color: var(--ds-t2); }
+    .ds-btn {
+      display: inline-flex; align-items: center; padding: 8px 14px;
+      background: var(--ds-agent); color: var(--ds-bg); border: 1px solid var(--ds-agent);
+      font-family: var(--ds-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .ds-btn.sec { background: var(--ds-surface-2); color: var(--ds-t1); border-color: var(--ds-border); }
+    .ds-meter { display: flex; align-items: center; gap: 10px; }
+    .ds-meter-track { width: 96px; height: 6px; background: var(--ds-surface-2); }
+    .ds-meter-fill { height: 100%; background: var(--ds-crit); }
+    .ds-meter-val { font-family: var(--ds-mono); font-size: 12px; font-weight: 500; color: var(--ds-crit); }
+    .ds-rule { font-size: var(--text-sm); color: var(--ds-t2); line-height: 1.55; margin: 0; }
+    .ds-note { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--ds-border); font-family: var(--ds-mono); font-size: 10px; letter-spacing: 0.06em; color: var(--ds-t3); line-height: 1.6; }
+
     .notes { display: grid; gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-top: var(--space-6); }
     .notes article { background: var(--color-bg); padding: var(--space-5); }
     .notes h3 { font-size: var(--text-sm); margin-bottom: var(--space-2); }
@@ -245,9 +321,11 @@
     @media (max-width: 800px) {
       .nav-inner, .case-hero, .case-details, .case-content, .case-wide, .site-footer { padding-left: var(--space-4); padding-right: var(--space-4); }
       .case-hero { padding-top: var(--space-10); }
-      .details-grid, .split-row, .phones, .refs, .two, .devices { grid-template-columns: 1fr; }
+      .details-grid, .split-row, .phones, .refs, .two, .devices, .ds-grid { grid-template-columns: 1fr; }
       .devices { row-gap: var(--space-8); }
       .slab { row-gap: 0; }
+      .ds-swatches { grid-template-columns: repeat(2, 1fr); }
+      .ds-type-row { grid-template-columns: 1fr; gap: var(--space-2); }
       .nav-right { gap: var(--space-3); }
       .site-footer { padding: var(--space-6) var(--space-4); }
       .next-project { padding: var(--space-12) var(--space-4); }
@@ -284,6 +362,9 @@
     </div>
     <h1 class="case-title">Sentinel</h1>
     <p class="case-subtitle">Once the data has already leaked, people want to know how bad it is and what to do next, without having to become security specialists. Sentinel closes the accounts, and the decision about each one stays with them.</p>
+    <figure class="case-hero-visual">
+      <img src="assets/sentinel/thumb.jpg" width="1280" height="720" alt="Sentinel. After the leak you decide — phones in critical, warning and quiet states around a Teenage Engineering check button.">
+    </figure>
   </section>
 
   <div class="case-details">
@@ -494,6 +575,74 @@
           <figcaption>TP-7 gave the feel of an instrument and the rule that color means a state. The reel stayed behind.</figcaption>
         </figure>
       </div>
+      <p style="margin-top:var(--space-8)">The first draft still looked like an operator panel: a purple agent, Geist, and glass. The live system went the other way. Paper instead of glass, graphite instead of purple, and critical red only on the threat. The tokens sit in Tailwind v4.</p>
+      <div class="ds" aria-label="Sentinel design system">
+        <div class="ds-head">
+          <strong>Sentinel tokens</strong>
+          <span>v1.0 · light</span>
+        </div>
+        <div class="ds-grid">
+          <div class="ds-block">
+            <p class="ds-label">Color</p>
+            <div class="ds-swatches">
+              <div class="ds-swatch"><div class="ds-chip" style="background:#faf9f7"></div><b>Paper</b><code>#faf9f7</code></div>
+              <div class="ds-swatch"><div class="ds-chip" style="background:#1c1c1c"></div><b>Text</b><code>#1c1c1c</code></div>
+              <div class="ds-swatch"><div class="ds-chip" style="background:#2d2d2d"></div><b>Agent</b><code>#2d2d2d</code></div>
+              <div class="ds-swatch"><div class="ds-chip" style="background:#c0392b"></div><b>Critical</b><code>#c0392b</code></div>
+              <div class="ds-swatch"><div class="ds-chip" style="background:#b8860b"></div><b>Warning</b><code>#b8860b</code></div>
+              <div class="ds-swatch"><div class="ds-chip" style="background:#2e7d58"></div><b>Closed</b><code>#2e7d58</code></div>
+            </div>
+            <p class="ds-rule">Color means a state. The agent is graphite. Critical stays on the threat, never on the chrome.</p>
+          </div>
+          <div class="ds-block">
+            <p class="ds-label">Type</p>
+            <div class="ds-type">
+              <div class="ds-type-row">
+                <span class="meta">Space Grotesk<br>Semibold · heading</span>
+                <span class="sample-head">LinkedIn</span>
+              </div>
+              <div class="ds-type-row">
+                <span class="meta">IBM Plex Sans<br>Regular · body</span>
+                <span class="sample-body">You're home. One incident is open. I have not touched the account.</span>
+              </div>
+              <div class="ds-type-row">
+                <span class="meta">IBM Plex Mono<br>Medium · data</span>
+                <span class="sample-mono">Match 94% · Critical · Quiet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-block" style="margin-top:var(--space-8)">
+          <p class="ds-label">Components</p>
+          <div class="ds-bits">
+            <div class="ds-row">
+              <div class="ds-mark" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 2L3 5V11L8 14L13 11V5L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="8" cy="7.5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <span class="ds-mark-name">Sentinel</span>
+            </div>
+            <div class="ds-row">
+              <span class="ds-badge crit">Critical</span>
+              <span class="ds-badge warn">Important</span>
+              <span class="ds-badge mute">Monitor</span>
+              <span class="ds-badge ok">Quiet</span>
+            </div>
+            <div class="ds-row">
+              <span class="ds-btn">Approve</span>
+              <span class="ds-btn sec">Skip</span>
+              <div class="ds-meter" aria-label="Match 94 percent">
+                <div class="ds-meter-track"><div class="ds-meter-fill" style="width:94%"></div></div>
+                <span class="ds-meter-val">94%</span>
+              </div>
+            </div>
+            <p class="ds-rule">A 1px frame. Confidence as a number, not a ring. The donut, the metric grid and the glow came out.</p>
+          </div>
+        </div>
+        <p class="ds-note">Live values in globals.css · white label remaps agent only · critical, warning and safe stay put</p>
+      </div>
     </div>
   </div>
 
@@ -514,7 +663,7 @@
       <p><strong>What insurers sell today.</strong> ERGO's household policy pays up to €1,500 when someone misuses your account data, HUK's Online-Schutz raises phishing cover to €5,000, and Generali's Konto- und Finanzschutzbrief goes up to €10,000 a year. AXA's Internetschutz, at €28 a year, adds an Online-Schutz-Radar that watches the internet and the dark web, and Allianz Partners sells Allyz Cyber with breach alerts and a password manager. The white-label suppliers behind this kind of service, Europ Assistance, Tenerity, Defentry and EyeonID, all stop at the same point: they find the leak, send an alert, recommend steps and put a hotline behind it.</p>
       <p><strong>Positioning.</strong> In Germany nobody closes the account for the person. In the US, Aura, which MetLife resells, replaces a breached password in one click, and Syba puts an engineer on the incident. Sentinel fills that gap for German insurers: it starts from the alert they already send and closes the accounts inside their own app, with the person approving each step. For the insurer, an account closed in time is a claim that never comes, and the service gives them a reason to be in the customer's life between signing the policy and filing a claim.</p>
       <p><strong>Getting it to people.</strong> There are two ways to sell it. Insurers can license it directly and put it into the cyber add-on they already sell, or monitoring suppliers like Tenerity and Europ Assistance can offer it as a module after their alert. Either way the insurer's renewal letters and app do the marketing, and the price is per active policy. If one large insurer puts it into a million household policies at €0.50 a month, that comes to about €6 million a year.</p>
-      <p><strong>Cost to build.</strong> The core takes about six months with a team of six: a product designer, a product manager, two mobile engineers, a backend engineer and a security engineer. At German rates that comes to roughly €350–450k, plus €30–50k for an external penetration test and a GDPR review. Each insurer then needs its own integration, covering single sign-on, its brand, its app container and its claims API, at roughly €100–150k. Model calls cost a few cents per incident.</p>
+      <p><strong>Cost to build.</strong> The core takes about six months with a team of six: a product designer, a product manager, two mobile engineers, a backend engineer and a security engineer, plus an external penetration test and a GDPR review. Each insurer then needs its own integration: single sign-on, its brand, its app container and its claims API.</p>
       <p><strong>Risks.</strong> Insurers buy slowly, and a deal can take more than a year. Their lawyers will worry about an agent that acts inside customers' accounts, which is why every step in Sentinel needs the person's approval, and that approval is the main argument in the pitch. Aura shows that a monitoring supplier could build the same thing, so the window is open but won't stay open forever.</p>
       <p><strong>Next steps.</strong> The first is the five usability sessions, which haven't been run yet, and the hypothesis survives only if three of the five pass. After that comes a pilot with one insurer on a group of household policyholders, comparing claims for misused account data against a control group, with real connections to the ten services Germans use most, starting with passkeys and OAuth so the agent never has to handle a password. Household cover already includes everyone living in the home, so family access, where one person closes the accounts of a parent, fits the policy as it stands.</p>
       <p class="case-source">Sources: DataReportal, Digital 2025: Germany; Bitkom, Cyberkriminalität 2025; GDV, Statistiken zur deutschen Versicherungswirtschaft 2025; product pages from ERGO, HUK-COBURG, Generali, AXA, Allianz Partners, Europ Assistance, Tenerity, Defentry, EyeonID, Aura/MetLife and Syba. Revenue and cost figures are the designer's estimates.</p>
