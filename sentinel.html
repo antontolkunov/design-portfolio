@@ -146,9 +146,9 @@
       border: 1px solid var(--color-border);
       background: var(--color-surface);
       min-height: clamp(260px, 38vw, 400px);
-      padding: var(--space-10) var(--space-8);
+      padding: clamp(56px, 8vw, 88px) var(--space-8) clamp(72px, 10vw, 112px);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
     .cover-board::before {
@@ -255,7 +255,8 @@
     .cover-arrow {
       color: var(--color-text-faint);
       flex-shrink: 0;
-      align-self: center;
+      align-self: flex-start;
+      margin-top: 1.85rem;
       opacity: 0;
       animation: chipIn 500ms var(--ease) forwards;
     }
