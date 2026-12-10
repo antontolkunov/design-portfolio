@@ -223,13 +223,13 @@
       font-size: var(--text-sm);
       font-weight: 700;
       letter-spacing: -0.01em;
-      line-height: 1.25;
+      line-height: 1.15;
     }
     .cover-chip-sub {
       font-size: var(--text-xs);
       color: var(--color-text-muted);
       margin-top: var(--space-1);
-      line-height: 1.4;
+      line-height: 1.25;
     }
     .cover-chip-more {
       display: grid;
@@ -243,7 +243,7 @@
       min-height: 0;
       font-size: var(--text-xs);
       color: var(--color-text-muted);
-      line-height: 1.55;
+      line-height: 1.3;
     }
     .cover-chip.is-open {
       z-index: 2;
@@ -258,8 +258,22 @@
     }
     @media (min-width: 1100px) {
       .cover-board {
-        height: clamp(300px, 40vw, 420px);
-        padding: clamp(48px, 7vw, 72px) var(--space-8) clamp(100px, 13vw, 148px);
+        height: clamp(340px, 42vw, 460px);
+        padding: clamp(36px, 5vw, 52px) var(--space-8) clamp(128px, 15vw, 168px);
+      }
+      .cover-pipeline {
+        flex-wrap: nowrap;
+        max-width: 1080px;
+        width: 100%;
+      }
+      .cover-chip {
+        padding: 12px 14px;
+        max-width: none;
+        min-width: 0;
+        flex: 1 1 0;
+      }
+      .cover-chip-kicker {
+        margin-bottom: 4px;
       }
       .cover-chip-more {
         position: absolute;
@@ -277,13 +291,15 @@
         border: 1px solid transparent;
         border-top: none;
         border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-        padding: 0 var(--space-5);
+        padding: 0 14px;
         box-shadow: none;
         transition: max-height 280ms var(--ease), opacity 200ms ease, padding 280ms var(--ease), border-color 180ms ease, box-shadow 220ms ease;
       }
       .cover-chip-more > span {
         overflow: visible;
         min-height: auto;
+        line-height: 1.15;
+        font-size: 0.6875rem;
       }
       .cover-chip.is-open {
         z-index: 4;
@@ -294,11 +310,11 @@
       }
       .cover-chip.is-open .cover-chip-more {
         grid-template-rows: none;
-        max-height: 7.5rem;
+        max-height: 12rem;
         margin-top: 0;
         opacity: 1;
         pointer-events: auto;
-        padding: var(--space-2) var(--space-5) var(--space-4);
+        padding: 4px 14px 12px;
         border-color: var(--color-accent);
         box-shadow: 0 14px 28px rgba(28,28,28,0.08);
       }
@@ -572,7 +588,7 @@
           <div class="cover-chip-kicker">01 · Notice</div>
           <div class="cover-chip-title">See what leaked</div>
           <div class="cover-chip-sub">Email, password, match %</div>
-          <div class="cover-chip-more"><span>The breach card shows the exposed login and a match confidence, kept separate from severity.</span></div>
+          <div class="cover-chip-more"><span>Shows the exposed login and match %, kept separate from severity.</span></div>
         </button>
         <svg class="cover-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         <button type="button" class="cover-chip" aria-expanded="false">
@@ -586,7 +602,7 @@
           <div class="cover-chip-kicker">03 · Run</div>
           <div class="cover-chip-title">Agent acts</div>
           <div class="cover-chip-sub">Only what you allowed</div>
-          <div class="cover-chip-more"><span>The agent runs the approved basics—password change, 2FA—and stops at anything denied.</span></div>
+          <div class="cover-chip-more"><span>Runs approved basics—password, 2FA—and stops at anything denied.</span></div>
         </button>
         <svg class="cover-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         <button type="button" class="cover-chip cover-chip--person" aria-expanded="false">
