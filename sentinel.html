@@ -145,11 +145,12 @@
       border-radius: var(--radius-xl);
       border: 1px solid var(--color-border);
       background: var(--color-surface);
-      min-height: clamp(260px, 38vw, 400px);
-      padding: clamp(56px, 8vw, 88px) var(--space-8) clamp(72px, 10vw, 112px);
+      height: clamp(300px, 40vw, 420px);
+      padding: clamp(48px, 7vw, 72px) var(--space-8) clamp(100px, 13vw, 148px);
       display: flex;
       align-items: flex-start;
       justify-content: center;
+      box-sizing: border-box;
     }
     .cover-board::before {
       content: "";
@@ -182,6 +183,8 @@
       max-width: 960px;
     }
     .cover-chip {
+      position: relative;
+      z-index: 1;
       background: var(--color-surface-2);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
@@ -194,7 +197,7 @@
       opacity: 0;
       transform: translateY(16px);
       animation: chipIn 700ms var(--ease) forwards;
-      transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+      transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease, border-radius 180ms ease;
     }
     .cover-chip:nth-child(1) { animation-delay: 120ms; }
     .cover-chip:nth-child(3) { animation-delay: 280ms; }
@@ -229,28 +232,45 @@
       line-height: 1.4;
     }
     .cover-chip-more {
-      display: grid;
-      grid-template-rows: 0fr;
+      position: absolute;
+      left: -1px;
+      right: -1px;
+      top: calc(100% - 1px);
+      z-index: 2;
+      max-height: 0;
       opacity: 0;
-      margin-top: 0;
-      transition: grid-template-rows 280ms var(--ease), opacity 220ms ease, margin-top 280ms var(--ease);
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--color-surface);
+      border: 1px solid transparent;
+      border-top: none;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 0 var(--space-5);
+      box-shadow: none;
+      transition: max-height 280ms var(--ease), opacity 200ms ease, padding 280ms var(--ease), border-color 180ms ease, box-shadow 220ms ease;
     }
     .cover-chip-more > span {
-      overflow: hidden;
-      min-height: 0;
+      display: block;
       font-size: var(--text-xs);
       color: var(--color-text-muted);
       line-height: 1.55;
     }
     .cover-chip.is-open {
+      z-index: 4;
       border-color: var(--color-accent);
-      box-shadow: 0 10px 28px rgba(28,28,28,0.06);
+      border-bottom-color: transparent;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
       background: var(--color-surface);
+      box-shadow: none;
     }
     .cover-chip.is-open .cover-chip-more {
-      grid-template-rows: 1fr;
+      max-height: 7.5rem;
       opacity: 1;
-      margin-top: var(--space-3);
+      pointer-events: auto;
+      padding: var(--space-2) var(--space-5) var(--space-4);
+      border-color: var(--color-accent);
+      box-shadow: 0 14px 28px rgba(28,28,28,0.08);
     }
     .cover-arrow {
       color: var(--color-text-faint);
