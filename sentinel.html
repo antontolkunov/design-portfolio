@@ -144,25 +144,38 @@
       overflow: hidden;
       border-radius: var(--radius-xl);
       border: 1px solid var(--color-border);
-      background:
-        radial-gradient(ellipse 70% 80% at 85% 50%, rgba(46,125,88,0.08), transparent 55%),
-        radial-gradient(ellipse 50% 60% at 15% 40%, rgba(192,57,43,0.05), transparent 50%),
-        var(--color-surface);
+      background: var(--color-surface);
       min-height: clamp(260px, 38vw, 400px);
       padding: var(--space-10) var(--space-8);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    [data-theme="dark"] .cover-board {
+    .cover-board::before {
+      content: "";
+      position: absolute;
+      inset: -55%;
       background:
-        radial-gradient(ellipse 70% 80% at 85% 50%, rgba(82,183,136,0.1), transparent 55%),
-        radial-gradient(ellipse 50% 60% at 15% 40%, rgba(231,76,60,0.08), transparent 50%),
-        var(--color-surface);
+        radial-gradient(ellipse 42% 38% at 18% 32%, rgba(192,57,43,0.14), transparent 58%),
+        radial-gradient(ellipse 48% 42% at 82% 28%, rgba(46,125,88,0.16), transparent 58%),
+        radial-gradient(ellipse 36% 44% at 58% 78%, rgba(184,134,11,0.1), transparent 55%),
+        radial-gradient(ellipse 40% 36% at 28% 72%, rgba(192,57,43,0.07), transparent 52%);
+      animation: coverWash 18s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    [data-theme="dark"] .cover-board::before {
+      background:
+        radial-gradient(ellipse 42% 38% at 18% 32%, rgba(231,76,60,0.16), transparent 58%),
+        radial-gradient(ellipse 48% 42% at 82% 28%, rgba(82,183,136,0.14), transparent 58%),
+        radial-gradient(ellipse 36% 44% at 58% 78%, rgba(212,168,75,0.1), transparent 55%),
+        radial-gradient(ellipse 40% 36% at 28% 72%, rgba(231,76,60,0.08), transparent 52%);
     }
     .cover-pipeline {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-3);
       flex-wrap: wrap;
       justify-content: center;
@@ -175,9 +188,13 @@
       padding: var(--space-4) var(--space-5);
       min-width: 148px;
       max-width: 200px;
+      flex: 1 1 160px;
+      text-align: left;
+      cursor: pointer;
       opacity: 0;
       transform: translateY(16px);
       animation: chipIn 700ms var(--ease) forwards;
+      transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
     }
     .cover-chip:nth-child(1) { animation-delay: 120ms; }
     .cover-chip:nth-child(3) { animation-delay: 280ms; }
@@ -211,9 +228,34 @@
       margin-top: var(--space-1);
       line-height: 1.4;
     }
+    .cover-chip-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 280ms var(--ease), opacity 220ms ease, margin-top 280ms var(--ease);
+    }
+    .cover-chip-more > span {
+      overflow: hidden;
+      min-height: 0;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+    .cover-chip.is-open {
+      border-color: var(--color-accent);
+      box-shadow: 0 10px 28px rgba(28,28,28,0.06);
+      background: var(--color-surface);
+    }
+    .cover-chip.is-open .cover-chip-more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: var(--space-3);
+    }
     .cover-arrow {
       color: var(--color-text-faint);
       flex-shrink: 0;
+      align-self: center;
       opacity: 0;
       animation: chipIn 500ms var(--ease) forwards;
     }
@@ -222,6 +264,11 @@
     .cover-arrow:nth-child(6) { animation-delay: 520ms; }
     @keyframes chipIn {
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes coverWash {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      33% { transform: translate3d(7%, -5%, 0) rotate(5deg); }
+      66% { transform: translate3d(-6%, 7%, 0) rotate(-4deg); }
     }
 
     .case-details { max-width: var(--content-wide); margin-inline: auto; padding: 0 var(--space-8) var(--space-16); }
@@ -403,6 +450,7 @@
     @media (max-width: 800px) {
       .nav-inner, .case-hero, .case-cover, .case-details, .case-content, .case-wide, .site-footer { padding-left: var(--space-4); padding-right: var(--space-4); }
       .cover-chip { min-width: 120px; max-width: none; flex: 1 1 140px; }
+      .cover-arrow { display: none; }
       .case-hero { padding-top: var(--space-10); }
       .details-grid, .split-row, .phones, .refs, .two, .devices, .ds-grid { grid-template-columns: 1fr; }
       .devices { row-gap: var(--space-8); }
@@ -449,30 +497,34 @@
 
   <div class="case-cover">
     <div class="cover-board" aria-label="How Sentinel works">
-      <div class="cover-pipeline">
-        <div class="cover-chip">
+      <div class="cover-pipeline" data-cover-pipeline>
+        <button type="button" class="cover-chip" aria-expanded="false">
           <div class="cover-chip-kicker">01 · Notice</div>
           <div class="cover-chip-title">See what leaked</div>
           <div class="cover-chip-sub">Email, password, match %</div>
-        </div>
+          <div class="cover-chip-more"><span>The breach card shows the exposed login and a match confidence, kept separate from severity.</span></div>
+        </button>
         <svg class="cover-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        <div class="cover-chip">
+        <button type="button" class="cover-chip" aria-expanded="false">
           <div class="cover-chip-kicker">02 · Plan</div>
           <div class="cover-chip-title">Approve or skip</div>
           <div class="cover-chip-sub">One decision per step</div>
-        </div>
+          <div class="cover-chip-more"><span>Each remediation step gets its own yes or no. Nothing runs until the person decides.</span></div>
+        </button>
         <svg class="cover-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        <div class="cover-chip">
+        <button type="button" class="cover-chip" aria-expanded="false">
           <div class="cover-chip-kicker">03 · Run</div>
           <div class="cover-chip-title">Agent acts</div>
           <div class="cover-chip-sub">Only what you allowed</div>
-        </div>
+          <div class="cover-chip-more"><span>The agent runs the approved basics—password change, 2FA—and stops at anything denied.</span></div>
+        </button>
         <svg class="cover-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        <div class="cover-chip cover-chip--person">
+        <button type="button" class="cover-chip cover-chip--person" aria-expanded="false">
           <div class="cover-chip-kicker">04 · Result</div>
           <div class="cover-chip-title">Basics by the agent</div>
           <div class="cover-chip-sub">Critical stays with you</div>
-        </div>
+          <div class="cover-chip-more"><span>Basics land as closed. Bank and other critical accounts stay human-driven.</span></div>
+        </button>
       </div>
     </div>
   </div>
@@ -901,6 +953,55 @@
   if (toggle) toggle.addEventListener('click', function () {
     theme = theme === 'dark' ? 'light' : 'dark';
     render();
+  });
+
+  var pipeline = document.querySelector('[data-cover-pipeline]');
+  if (!pipeline) return;
+  var chips = Array.prototype.slice.call(pipeline.querySelectorAll('.cover-chip'));
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  function setOpen(chip, open) {
+    chip.classList.toggle('is-open', open);
+    chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function closeAll(except) {
+    chips.forEach(function (chip) {
+      if (chip !== except) setOpen(chip, false);
+    });
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('mouseenter', function () {
+      if (!finePointer.matches) return;
+      closeAll(chip);
+      setOpen(chip, true);
+    });
+    chip.addEventListener('mouseleave', function () {
+      if (!finePointer.matches) return;
+      if (document.activeElement === chip) return;
+      setOpen(chip, false);
+    });
+    chip.addEventListener('focus', function () {
+      closeAll(chip);
+      setOpen(chip, true);
+    });
+    chip.addEventListener('blur', function () {
+      if (finePointer.matches && chip.matches(':hover')) return;
+      setOpen(chip, false);
+    });
+    chip.addEventListener('click', function () {
+      if (finePointer.matches) return;
+      var next = !chip.classList.contains('is-open');
+      closeAll(chip);
+      setOpen(chip, next);
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    if (finePointer.matches) return;
+    if (pipeline.contains(event.target)) return;
+    closeAll();
   });
 })();
 </script>
