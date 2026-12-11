@@ -141,7 +141,7 @@
     }
     .cover-board {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       border-radius: var(--radius-xl);
       border: 1px solid var(--color-border);
       background: var(--color-surface);
@@ -152,7 +152,15 @@
       justify-content: center;
       box-sizing: border-box;
     }
-    .cover-board::before {
+    .cover-wash {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cover-wash::before {
       content: "";
       position: absolute;
       inset: -55%;
@@ -165,7 +173,7 @@
       pointer-events: none;
       z-index: 0;
     }
-    [data-theme="dark"] .cover-board::before {
+    [data-theme="dark"] .cover-wash::before {
       background:
         radial-gradient(ellipse 42% 38% at 18% 32%, rgba(231,76,60,0.16), transparent 58%),
         radial-gradient(ellipse 48% 42% at 82% 28%, rgba(82,183,136,0.14), transparent 58%),
@@ -261,8 +269,8 @@
     }
     @media (min-width: 1100px) {
       .cover-board {
-        height: clamp(340px, 42vw, 460px);
-        padding: clamp(36px, 5vw, 52px) var(--space-8) clamp(128px, 15vw, 168px);
+        height: auto;
+        padding: clamp(36px, 5vw, 52px) var(--space-8);
       }
       .cover-pipeline {
         flex-wrap: nowrap;
@@ -587,6 +595,7 @@
 
   <div class="case-cover">
     <div class="cover-board" aria-label="How Sentinel works">
+      <div class="cover-wash" aria-hidden="true"></div>
       <div class="cover-pipeline" data-cover-pipeline>
         <button type="button" class="cover-chip" aria-expanded="false">
           <div class="cover-chip-kicker">01 · Notice</div>
