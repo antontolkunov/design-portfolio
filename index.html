@@ -556,22 +556,17 @@
       gap: var(--space-16);
       align-items: start;
     }
-    .about-photo-wrap {
+    .about-photo {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: auto;
       aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center 28%;
       border-radius: var(--radius-xl);
-      overflow: hidden;
       background: var(--color-surface-2);
       border: 1px solid var(--color-border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--color-text-faint);
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-    .about-photo-placeholder-text {
-      font-size: var(--text-xs);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-text-faint);
     }
     .about-content { padding-top: var(--space-4); }
     .about-name {
@@ -839,7 +834,7 @@
       .card-md { grid-column: span 6; }
       .card-wip { grid-column: span 6; }
       .about-grid { grid-template-columns: 1fr; gap: var(--space-10); }
-      .about-photo-wrap { max-width: 320px; aspect-ratio: 1/1; }
+      .about-photo { max-width: 320px; aspect-ratio: 1/1; }
     }
     @media (max-width: 768px) {
       .nav-inner { padding: var(--space-3) var(--space-4); }
@@ -1103,10 +1098,8 @@
     <div class="section-inner">
       <p class="section-label reveal">About</p>
       <div class="about-grid">
-        <div class="about-photo-wrap reveal" aria-label="Photo placeholder — to be updated">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          <p class="about-photo-placeholder-text">Photo coming soon</p>
-        </div>
+        <img class="about-photo reveal" src="assets/anton-tolkunov-portrait.jpg"
+             alt="Anton Tolkunov" width="864" height="1152" loading="lazy" decoding="async">
         <div class="about-content">
           <h2 class="about-name reveal">Anton<br>Tolkunov</h2>
           <p class="about-role reveal">Senior Product Designer</p>
